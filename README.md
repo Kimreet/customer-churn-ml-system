@@ -169,19 +169,25 @@ Population Stability Index (PSI) was calculated for:
 
 No significant drift was detected in the simulated comparison between training and validation data.
 
-### Performance Monitoring
+### API Performance Monitoring
 
-Performance benchmarking was conducted using 100 customer records.
+The FastAPI prediction endpoint was benchmarked using 100 consecutive HTTP POST requests. Each request was measured from the client side to capture the end-to-end API response time.
 
-| Metric | Result |
+| Performance Metric | Result |
 |---|---:|
-| Mean latency | 23.69 ms |
-| P50 latency | 22.35 ms |
-| P95 latency | 32.62 ms |
-| P99 latency | 40.62 ms |
-| Batch throughput | 5,991.86 predictions/second |
+| Total Requests | 100 |
+| Successful Requests | 100 |
+| Failed Requests | 0 |
+| Mean Latency | 57.73 ms |
+| P50 Latency | 38.91 ms |
+| P95 Latency | 85.98 ms |
+| P99 Latency | 614.25 ms |
+| Error Rate | 0.00% |
+| Approximate Throughput | 17.32 requests/second |
 
-These measurements represent local model inference performance.
+All 100 requests completed successfully, resulting in a 0% error rate. The P95 latency was 85.98 ms, indicating that 95% of requests were processed within approximately 86 ms. The higher P99 latency of 614.25 ms indicates occasional slow requests and highlights the importance of monitoring tail latency in production environments.
+
+These results provide a baseline for evaluating API responsiveness and identifying performance degradation during future deployments.
 
 ## 10. How to Run the Project
 
